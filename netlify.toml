@@ -1,0 +1,24 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/curso/*"
+  to = "/curso.html"
+  status = 200
+
+[[redirects]]
+  from = "/certificado/*"
+  to = "/certificado.html"
+  status = 200
+
+[[redirects]]
+  from = "/certificado"
+  to = "/certificado.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
