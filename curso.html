@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso · Mindspyre</title>
+<meta name="theme-color" content="#12062B">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://cursos.mindspyre.com/img/curso-consultorio.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="btn btn-s btn-mini menu-aulas" id="btMenu" hidden aria-label="Aulas">☰ Aulas</button>
+    <a class="marca" href="/" aria-label="Mindspyre Cursos"><img src="/img/simbolo.svg" alt=""><span>MINDSPYRE <em>CURSOS</em></span></a>
+  </div>
+  <div class="conta" id="conta"></div>
+</header>
+<div id="app"><div class="carregando">Carregando o curso…</div></div>
+
+<div class="ov" id="ovPix">
+  <div class="cx pix" role="dialog" aria-modal="true">
+    <button class="fechar" aria-label="Fechar" onclick="this.closest('.ov').classList.remove('on')">×</button>
+    <h2>Pague com Pix</h2>
+    <p>Abra o app do seu banco e leia o QR Code, ou copie o código. A matrícula é liberada sozinha assim que o pagamento cair.</p>
+    <img id="pixQr" alt="QR Code do Pix">
+    <textarea id="pixCod" readonly></textarea>
+    <button class="btn btn-l" id="pixCopiar">Copiar código Pix</button>
+    <p id="pixStatus" style="text-align:center;margin-top:12px">Aguardando pagamento…</p>
+  </div>
+</div>
+
+<script src="/base.js"></script>
+<script src="/curso.js"></script>
+</body>
+</html>

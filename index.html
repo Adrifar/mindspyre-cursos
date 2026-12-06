@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursos · Mindspyre</title>
+<meta name="description" content="Cursos da Mindspyre: aprenda com método, materiais prontos e certificado.">
+<meta name="theme-color" content="#12062B">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Cursos · Mindspyre">
+<meta property="og:description" content="Aprenda com método, materiais prontos e certificado.">
+<meta property="og:image" content="https://cursos.mindspyre.com/img/curso-consultorio.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="https://mindspyre.com" aria-label="Mindspyre"><img src="/img/simbolo.svg" alt=""><span>MINDSPYRE <em>CURSOS</em></span></a>
+  <div class="conta" id="conta"></div>
+</header>
+<section class="hero">
+  <div class="wrap" style="padding:0">
+    <h1>Aprenda fazendo,<br><b>com método.</b></h1>
+    <p>Cursos com aulas curtas, checklists que viram plano de ação, modelos prontos para usar e certificado com código de validação.</p>
+  </div>
+</section>
+<main class="wrap">
+  <div class="grade" id="grade"><div class="carregando">Carregando cursos…</div></div>
+</main>
+<footer class="rodape">
+  <span>© Mindspyre · Inovação que inspira</span>
+  <span><a href="https://mindspyre.com">mindspyre.com</a> · <a href="https://mindspyre.com/apps/">Mind Apps</a> · <a href="https://opus.mindspyre.com">Opus Read</a> · <a href="/certificado/">Validar certificado</a></span>
+</footer>
+<script src="/base.js"></script>
+<script>
+(async () => {
+  const { $, esc, api, reais } = MS;
+  try {
+    const { cursos } = await api('lista', {}, 'GET');
+    $('#grade').innerHTML = cursos.map((c) => `
+      <a class="card" href="/curso/${esc(c.id)}">
+        <img src="${esc(c.capa)}" alt="${esc(c.titulo)}" loading="lazy">
+        <div class="ci">
+          <div>${c.status === 'aberto' ? '<span class="selo">Inscrições abertas</span>' : '<span class="selo breve">Em breve</span>'}</div>
+          <h3>${esc(c.titulo)}</h3>
+          <p>${esc(c.resumo)}</p>
+          <div class="meta"><span>${c.aulas} aulas</span><span>·</span><span>${c.horas} h com certificado</span>${c.preco ? `<span>·</span><span>${reais(c.preco)}</span>` : ''}</div>
+        </div>
+      </a>`).join('') + '<div class="vazio-card">Novos cursos em produção.<br>Volte em breve.</div>';
+  } catch (e) {
+    $('#grade').innerHTML = '<div class="carregando">Não foi possível carregar os cursos agora. Tente recarregar a página.</div>';
+  }
+})();
+</script>
+</body>
+</html>
