@@ -34,7 +34,7 @@
   function vendas() {
     $('#btMenu').hidden = true;
     const c = D.curso, aberto = c.status === 'aberto' && c.preco > 0;
-    const livre = aulas().find((a) => a.livre && a.id !== 'a00') || aulas().find((a) => a.livre);
+    const livre = aulas().find((a) => a.livre);
     let n = 0;
     app.innerHTML = `
     <main class="wrap">
