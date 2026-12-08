@@ -131,12 +131,18 @@
     return html;
   }
 
+  function embedHTML(v, auto) {
+    const al = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    if (v.tipo === 'youtube') return `<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?rel=0&modestbranding=1${auto ? '&autoplay=1' : ''}" allow="${al}" allowfullscreen title="Vídeo da aula"></iframe>`;
+    if (v.tipo === 'iframe') { let u = v.url; if (auto) u = /autoplay=/.test(u) ? u.replace(/autoplay=[^&]*/, 'autoplay=true') : u + (u.includes('?') ? '&' : '?') + 'autoplay=true'; return `<iframe src="${esc(u)}" allow="${al}" allowfullscreen title="Vídeo da aula"></iframe>`; }
+    if (v.tipo === 'mp4') return `<video src="${esc(v.url)}" controls controlslist="nodownload" playsinline ${auto ? 'autoplay' : ''}></video>`;
+    return '';
+  }
+
   function videoHTML(v) {
     if (!v) return `<div class="sem"><div class="ic">▶</div><b style="color:#fff">Vídeo em produção</b><span>O conteúdo escrito desta aula já está disponível abaixo.</span></div>`;
-    if (v.tipo === 'youtube') return `<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?rel=0&modestbranding=1" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen title="Vídeo da aula"></iframe>`;
-    if (v.tipo === 'iframe') return `<iframe src="${esc(v.url)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen title="Vídeo da aula"></iframe>`;
-    if (v.tipo === 'mp4') return `<video src="${esc(v.url)}" controls controlslist="nodownload" playsinline></video>`;
-    return '';
+    if (v.capa) return `<button type="button" class="capa-v" aria-label="Assistir ao vídeo da aula"><img src="${esc(v.capa)}" alt=""><span class="play" aria-hidden="true"></span></button>`;
+    return embedHTML(v, false);
   }
 
   function player(aulaId) {
@@ -171,6 +177,8 @@
         ${prox ? `<a class="btn btn-s" href="#aula-${prox.id}">Próxima →</a>` : D.liberado ? '<a class="btn btn-s" href="#avaliacao">Avaliação final →</a>' : '<span></span>'}
       </div>`;
     window.scrollTo(0, 0);
+    const cv = el.querySelector('.capa-v');
+    if (cv) cv.onclick = () => { cv.parentElement.innerHTML = embedHTML(a.video, true); };
     el.querySelectorAll('.chk input').forEach((c) => (c.onchange = () => {
       const s = new Set(marc); c.checked ? s.add(+c.dataset.j) : s.delete(+c.dataset.j); marc = [...s];
       try { localStorage.setItem(ckKey, JSON.stringify(marc)); } catch {}
